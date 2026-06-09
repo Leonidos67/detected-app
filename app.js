@@ -4,7 +4,7 @@ const STAKE_START = new Date(2026, 5, 5);
 const STAKE_END = new Date(2026, 7, 10);
 const STAKE_END_LABEL = '10.08.2026';
 const TON_PRICE_USD = 5.42;
-const STORAGE_KEY = 'ton_wallet_sim_v4';
+const STORAGE_KEY = 'ton_wallet_sim_v5';
 
 const TX_ICONS = {
   send: 'arrow-up-right',
@@ -15,6 +15,7 @@ const TX_ICONS = {
 };
 
 const PRESET_RUB_TX = [
+  { date: '2026-06-09', amount: 1000 },
   { date: '2026-06-08', amount: 1500 },
   { date: '2026-06-07', amount: 1000 },
   { date: '2026-06-05', amount: 1475, time: '14:30' },
