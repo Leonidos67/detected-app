@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Wallet</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <button class="header__account" id="btnAccount">
+        <div class="header__avatar">
+          <span data-icon="wallet" data-icon-size="sm"></span>
+        </div>
+        <div class="header__account-info">
+          <span class="header__account-name">Wallet</span>
+          <span class="header__account-addr" id="headerAddress">UQ...</span>
+        </div>
+        <span data-icon="chevron-down" data-icon-size="xs" class="header__chevron"></span>
+      </button>
+      <div class="header__actions">
+        <button class="btn-icon" id="btnScan" title="Сканировать">
+          <span data-icon="scan-line" data-icon-size="md"></span>
+        </button>
+        <button class="btn-icon" id="btnSettings" title="Настройки">
+          <span data-icon="settings" data-icon-size="md"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="balance-section" id="walletTab">
+        <p class="balance-section__label">Общий баланс · в стейкинге</p>
+        <h1 class="balance-section__amount" id="totalBalance">$0.00</h1>
+        <p class="balance-section__fiat" id="balanceRub">≈ 0 ₽</p>
+        <p class="balance-section__rate" id="balanceRate">$1 = 73,26 ₽</p>
+
+        <div class="balance-pills">
+          <div class="balance-pill">
+            <span data-icon="circle-dollar-sign" data-icon-size="xs"></span>
+            <div>
+              <span class="balance-pill__label">Сумма стейка</span>
+              <span class="balance-pill__value" id="stakedUsd">$0.00</span>
+            </div>
+          </div>
+          <div class="balance-pill">
+            <span data-icon="trending-up" data-icon-size="xs"></span>
+            <div>
+              <span class="balance-pill__label">Получите</span>
+              <span class="balance-pill__value accent" id="payoutUsd">$0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="actions">
+          <button class="action-btn" data-modal="send">
+            <div class="action-btn__circle">
+              <span data-icon="arrow-up-right" data-icon-size="lg"></span>
+            </div>
+            <span>Отправить</span>
+          </button>
+          <button class="action-btn" data-modal="receive">
+            <div class="action-btn__circle">
+              <span data-icon="arrow-down-left" data-icon-size="lg"></span>
+            </div>
+            <span>Получить</span>
+          </button>
+          <button class="action-btn" data-modal="stake">
+            <div class="action-btn__circle">
+              <span data-icon="layers" data-icon-size="lg"></span>
+            </div>
+            <span>Стейкинг</span>
+          </button>
+          <button class="action-btn" data-modal="swap">
+            <div class="action-btn__circle">
+              <span data-icon="repeat" data-icon-size="lg"></span>
+            </div>
+            <span>Обмен</span>
+          </button>
+        </section>
+
+        <section class="assets">
+          <div class="section-head">
+            <h3>Активы</h3>
+          </div>
+          <div class="asset-row">
+            <div class="asset-row__left">
+              <div class="asset-icon ton">
+                <svg viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="28" fill="#0098EA"/><path d="M37.56 15.63H18.44c-3.52 0-5.75 3.79-3.98 6.86l11.8 20.45c.77 1.34 2.7 1.34 3.47 0l11.8-20.45c1.77-3.07-.46-6.86-3.98-6.86zm-11.31 21.18-4.39-7.47c-.46-.82.15-1.85 1.1-1.85h10.11c.95 0 1.56 1.03 1.09 1.85l-4.39 7.47c-.31.55-1.18.55-1.49 0z" fill="#fff"/></svg>
+              </div>
+              <div>
+                <div class="asset-row__name">Toncoin</div>
+                <div class="asset-row__sub" id="assetTonSub">TON</div>
+              </div>
+            </div>
+            <div class="asset-row__right">
+              <div class="asset-row__amount" id="assetTonAmount">$0.00</div>
+              <div class="asset-row__fiat" id="assetTonFiat">0 ₽</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="staking-card" id="stakingInfo">
+          <div class="staking-card__top">
+            <div class="staking-card__title">
+              <span data-icon="layers" data-icon-size="sm"></span>
+              <span>Стейкинг</span>
+            </div>
+            <span class="badge" id="apyBadge">18% годовых</span>
+          </div>
+          <p class="staking-card__desc">Средства заблокированы до <strong>10.08.2026</strong></p>
+          <div class="staking-card__grid">
+            <div>
+              <span class="muted"><span data-icon="banknote" data-icon-size="xs"></span> Сумма</span>
+              <strong id="stakingPrincipal">$0.00</strong>
+              <small class="staking-sub" id="stakingPrincipalRub">0 ₽</small>
+            </div>
+            <div>
+              <span class="muted"><span data-icon="calendar" data-icon-size="xs"></span> Доход</span>
+              <strong class="green" id="stakingProfit">+$0.00</strong>
+              <small class="staking-sub green" id="stakingProfitRub">+0 ₽</small>
+            </div>
+          </div>
+          <div class="staking-payout">
+            <span class="muted">Вы получите</span>
+            <strong class="staking-payout__amount" id="stakingPayout">$0.00</strong>
+            <span class="staking-payout__rub" id="stakingPayoutRub">≈ 0 ₽</span>
+          </div>
+          <div class="staking-card__btns">
+            <button class="btn btn--primary btn--sm" id="btnClaimRewards" disabled>
+              <span data-icon="gift" data-icon-size="sm"></span> Забрать после 10.08
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <section class="history-section" id="historyTab">
+        <div class="section-head">
+          <h3>История</h3>
+          <button class="btn-text" id="btnClearHistory">Очистить</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <p class="history-empty">Транзакций пока нет</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="wallet">
+        <span data-icon="wallet" data-icon-size="nav"></span>
+        <span>Кошелёк</span>
+      </button>
+      <button class="nav-item" data-tab="history">
+        <span data-icon="clock-3" data-icon-size="nav"></span>
+        <span>История</span>
+      </button>
+      <button class="nav-item" data-tab="browser">
+        <span data-icon="globe" data-icon-size="nav"></span>
+        <span>Браузер</span>
+      </button>
+      <button class="nav-item" data-tab="settings">
+        <span data-icon="settings" data-icon-size="nav"></span>
+        <span>Настройки</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal__header">
+        <h2 id="modalTitle">—</h2>
+        <button class="btn-icon modal__close" id="modalClose">
+          <span data-icon="x" data-icon-size="md"></span>
+        </button>
+      </div>
+      <div class="modal__body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="icons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
