@@ -1,5 +1,5 @@
 const USD_RUB = 73.26;
-const STAKE_APY = 0.28;
+const STAKE_APY = 0.60;
 const STAKE_START = new Date(2026, 5, 5);
 const STAKE_END = new Date(2026, 7, 10);
 const STAKE_END_LABEL = '10.08.2026';
@@ -166,27 +166,19 @@ function renderBalance() {
   document.getElementById('assetTonAmount').textContent = formatUSD(s.principalUsd);
   document.getElementById('assetTonFiat').textContent = formatRUB(s.principalRub);
   document.getElementById('headerAddress').textContent = shortenAddress(wallet.address);
+  const profileAddr = document.getElementById('profileAddress');
+  if (profileAddr) profileAddr.textContent = shortenAddress(wallet.address);
+}
 
-  document.getElementById('stakingPrincipal').textContent = formatUSD(s.principalUsd);
-  document.getElementById('stakingPrincipalRub').textContent = formatRUB(s.principalRub);
-  document.getElementById('stakingProfit').textContent = '+' + formatUSD(s.profitUsd);
-  document.getElementById('stakingProfitRub').textContent = '+' + formatRUB(Math.round(s.profitRub));
-  document.getElementById('stakingPayout').textContent = formatUSD(s.payoutUsd);
-  document.getElementById('stakingPayoutRub').textContent = `≈ ${formatRUB(Math.round(s.payoutRub))}`;
-
-  const claimBtn = document.getElementById('btnClaimRewards');
-  const now = new Date();
-  claimBtn.disabled = now < STAKE_END;
-  claimBtn.innerHTML = now >= STAKE_END
-    ? '<span data-icon="gift" data-icon-size="sm"></span> Забрать ' + formatUSD(s.payoutUsd)
-    : '<span data-icon="gift" data-icon-size="sm"></span> Забрать после ' + STAKE_END_LABEL;
-
-  refreshIcons(document.getElementById('stakingInfo'));
+function isTxNegative(type) {
+  return type === 'send' || type === 'stake';
 }
 
 function formatTxAmount(tx) {
-  if (tx.currency === 'RUB') return formatRUB(tx.amount);
-  const sign = tx.type === 'send' || tx.type === 'stake' ? '-' : '+';
+  const sign = isTxNegative(tx.type) ? '-' : '+';
+  if (tx.currency === 'RUB') {
+    return sign + tx.amount.toLocaleString('ru-RU') + ' ₽';
+  }
   return `${sign}${(tx.amount * TON_PRICE_USD).toFixed(2)} $`;
 }
 
@@ -220,10 +212,7 @@ function renderHistory() {
     html += `<div class="tx-group-date">${date}</div>`;
     html += txs.map((tx) => {
       const iconName = TX_ICONS[tx.type] || 'arrow-down-left';
-      const amountClass =
-        tx.type === 'send' ? 'negative' :
-        tx.type === 'stake' ? 'neutral' :
-        'positive';
+      const amountClass = isTxNegative(tx.type) ? 'negative' : 'positive';
       const title = tx.currency === 'RUB' ? 'Пополнение' : (typeLabels[tx.type] || tx.type);
       const meta = tx.currency === 'RUB'
         ? `${formatTxTime(tx.timestamp)}`
@@ -347,28 +336,50 @@ function renderReceiveModal() {
 
 function renderStakeModal() {
   const s = getStakeInfo();
+  const apyLabel = Math.round(STAKE_APY * 100);
+  const now = new Date();
+  const canClaim = now >= STAKE_END;
+  const claimLabel = canClaim
+    ? `Забрать ${formatUSD(s.payoutUsd)}`
+    : `Забрать после ${STAKE_END_LABEL}`;
+
   openModal('Стейкинг', `
-    <div class="staking-payout" style="margin-bottom:20px">
-      <span class="muted">Вы получите ${STAKE_END_LABEL}</span>
-      <strong class="staking-payout__amount">${formatUSD(s.payoutUsd)}</strong>
-      <span class="staking-payout__rub">≈ ${formatRUB(Math.round(s.payoutRub))}</span>
-    </div>
-    <div class="staking-card__grid" style="margin-bottom:20px">
-      <div>
-        <span class="muted" style="display:block;font-size:0.75rem;color:var(--text-muted)">Сумма</span>
-        <strong>${formatUSD(s.principalUsd)}</strong>
-        <small style="color:var(--text-muted)">${formatRUB(s.principalRub)}</small>
+    <div class="staking-modal">
+      <div class="staking-card__top">
+        <div class="staking-card__title">
+          <span data-icon="layers" data-icon-size="sm"></span>
+          <span>Активный стейк</span>
+        </div>
+        <span class="badge">${apyLabel}% годовых</span>
       </div>
-      <div>
-        <span class="muted" style="display:block;font-size:0.75rem;color:var(--text-muted)">Доход 28%</span>
-        <strong style="color:var(--green)">+${formatUSD(s.profitUsd)}</strong>
-        <small style="color:var(--green)">+${formatRUB(Math.round(s.profitRub))}</small> 
+      <p class="staking-card__desc">Средства заблокированы до <strong>${STAKE_END_LABEL}</strong></p>
+      <div class="staking-card__grid">
+        <div>
+          <span class="muted"><span data-icon="banknote" data-icon-size="xs"></span> Сумма</span>
+          <strong>${formatUSD(s.principalUsd)}</strong>
+          <small class="staking-sub">${formatRUB(s.principalRub)}</small>
+        </div>
+        <div>
+          <span class="muted"><span data-icon="calendar" data-icon-size="xs"></span> Доход</span>
+          <strong class="green">+${formatUSD(s.profitUsd)}</strong>
+          <small class="staking-sub green">+${formatRUB(Math.round(s.profitRub))}</small>
+        </div>
       </div>
+      <div class="staking-payout">
+        <span class="muted">Вы получите</span>
+        <strong class="staking-payout__amount">${formatUSD(s.payoutUsd)}</strong>
+        <span class="staking-payout__rub">≈ ${formatRUB(Math.round(s.payoutRub))}</span>
+      </div>
+      <p class="form-hint" style="text-align:center;margin-bottom:16px">
+        Курс: $1 = ${USD_RUB.toLocaleString('ru-RU', { minimumFractionDigits: 2 })} ₽ · Срок: ${s.days} дн.
+      </p>
+      <button class="btn btn--primary" id="btnClaimRewards" ${canClaim ? '' : 'disabled'}>
+        <span data-icon="gift" data-icon-size="sm"></span> ${claimLabel}
+      </button>
     </div>
-    <p class="form-hint" style="text-align:center">
-      Курс: $1 = ${USD_RUB} ₽ · Срок: ${s.days} дн.
-    </p>
   `);
+
+  document.getElementById('btnClaimRewards').addEventListener('click', claimRewards);
 }
 
 function renderSwapModal() {
@@ -398,30 +409,15 @@ function renderSettingsModal() {
     </div>
     <div class="settings-item">
       <div class="settings-item__info">
-        <span>Курс USD/RUB</span>
-        <small>${USD_RUB} ₽</small>
-      </div>
-    </div>
-    <div class="settings-item">
-      <div class="settings-item__info">
         <span>Сбросить кошелёк</span>
         <small>Начальные данные</small>
       </div>
-      <button class="btn btn--outline btn--sm" style="width:auto" id="resetWallet">Сброс</button>
+      <button class="btn btn--outline btn--sm" style="width:auto" disabled>Сброс</button>
     </div>
   `);
 
   document.getElementById('copyWalletAddr').addEventListener('click', () => {
     navigator.clipboard.writeText(wallet.address).then(() => showToast('Скопировано'));
-  });
-
-  document.getElementById('resetWallet').addEventListener('click', () => {
-    wallet = defaultWallet();
-    saveWallet();
-    renderBalance();
-    renderHistory();
-    closeModal();
-    showToast('Кошелёк сброшен');
   });
 }
 
@@ -440,53 +436,24 @@ function claimRewards() {
 function switchTab(tab) {
   const walletTab = document.getElementById('walletTab');
   const historyTab = document.getElementById('historyTab');
-  const main = document.querySelector('.main');
+  const profileTab = document.getElementById('profileTab');
 
   walletTab.style.display = tab === 'wallet' ? 'block' : 'none';
   historyTab.classList.toggle('active', tab === 'history');
   historyTab.style.display = tab === 'history' ? 'block' : 'none';
-
-  if (tab === 'browser' || tab === 'settings') {
-    walletTab.style.display = 'none';
-    historyTab.style.display = 'none';
-
-    let placeholder = main.querySelector('.placeholder-tab');
-    if (!placeholder) {
-      placeholder = document.createElement('div');
-      placeholder.className = 'placeholder-tab';
-      main.appendChild(placeholder);
-    }
-
-    const icons = { browser: 'globe', settings: 'settings' };
-    const labels = { browser: 'Браузер', settings: 'Настройки' };
-    placeholder.style.display = 'block';
-    placeholder.innerHTML = `
-      <span data-icon="${icons[tab]}" data-icon-size="lg"></span>
-      <p>${labels[tab]}</p>
-      <p style="font-size:0.8125rem;margin-top:8px">Демо-режим</p>
-    `;
-
-    if (tab === 'settings') {
-      placeholder.innerHTML += `<button class="btn btn--outline btn--sm" style="margin-top:20px;width:auto" id="openSettingsFromTab">Открыть настройки</button>`;
-      setTimeout(() => {
-        document.getElementById('openSettingsFromTab')?.addEventListener('click', renderSettingsModal);
-        refreshIcons(placeholder);
-      }, 0);
-    }
-  } else {
-    const placeholder = main.querySelector('.placeholder-tab');
-    if (placeholder) placeholder.style.display = 'none';
-  }
+  profileTab.classList.toggle('active', tab === 'profile');
+  profileTab.style.display = tab === 'profile' ? 'block' : 'none';
 
   document.querySelectorAll('.nav-item').forEach((n) => {
     n.classList.toggle('active', n.dataset.tab === tab);
   });
 
-  refreshIcons(main);
+  if (tab === 'profile') refreshIcons(profileTab);
 }
 
 function init() {
   refreshIcons(document);
+  refreshIcons(document.getElementById('profileTab'));
   renderBalance();
   renderHistory();
 
@@ -501,21 +468,11 @@ function init() {
   });
 
   document.getElementById('btnSettings').addEventListener('click', renderSettingsModal);
-  document.getElementById('btnScan').addEventListener('click', () => showToast('Сканер — демо'));
-  document.getElementById('btnAccount').addEventListener('click', () => showToast(shortenAddress(wallet.address)));
+  document.getElementById('btnAccount').addEventListener('click', () => switchTab('profile'));
 
   document.getElementById('modalClose').addEventListener('click', closeModal);
   document.getElementById('modalOverlay').addEventListener('click', (e) => {
     if (e.target === e.currentTarget) closeModal();
-  });
-
-  document.getElementById('btnClaimRewards').addEventListener('click', claimRewards);
-
-  document.getElementById('btnClearHistory').addEventListener('click', () => {
-    wallet.transactions = buildPresetTransactions();
-    saveWallet();
-    renderHistory();
-    showToast('История восстановлена');
   });
 
   document.querySelectorAll('.nav-item').forEach((item) => {

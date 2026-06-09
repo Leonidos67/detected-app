@@ -23,9 +23,6 @@
         <span data-icon="chevron-down" data-icon-size="xs" class="header__chevron"></span>
       </button>
       <div class="header__actions">
-        <button class="btn-icon" id="btnScan" title="Сканировать">
-          <span data-icon="scan-line" data-icon-size="md"></span>
-        </button>
         <button class="btn-icon" id="btnSettings" title="Настройки">
           <span data-icon="settings" data-icon-size="md"></span>
         </button>
@@ -103,48 +100,47 @@
             </div>
           </div>
         </section>
-
-        <section class="staking-card" id="stakingInfo">
-          <div class="staking-card__top">
-            <div class="staking-card__title">
-              <span data-icon="layers" data-icon-size="sm"></span>
-              <span>Стейкинг</span>
-            </div>
-            <span class="badge" id="apyBadge">18% годовых</span>
-          </div>
-          <p class="staking-card__desc">Средства заблокированы до <strong>10.08.2026</strong></p>
-          <div class="staking-card__grid">
-            <div>
-              <span class="muted"><span data-icon="banknote" data-icon-size="xs"></span> Сумма</span>
-              <strong id="stakingPrincipal">$0.00</strong>
-              <small class="staking-sub" id="stakingPrincipalRub">0 ₽</small>
-            </div>
-            <div>
-              <span class="muted"><span data-icon="calendar" data-icon-size="xs"></span> Доход</span>
-              <strong class="green" id="stakingProfit">+$0.00</strong>
-              <small class="staking-sub green" id="stakingProfitRub">+0 ₽</small>
-            </div>
-          </div>
-          <div class="staking-payout">
-            <span class="muted">Вы получите</span>
-            <strong class="staking-payout__amount" id="stakingPayout">$0.00</strong>
-            <span class="staking-payout__rub" id="stakingPayoutRub">≈ 0 ₽</span>
-          </div>
-          <div class="staking-card__btns">
-            <button class="btn btn--primary btn--sm" id="btnClaimRewards" disabled>
-              <span data-icon="gift" data-icon-size="sm"></span> Забрать после 10.08
-            </button>
-          </div>
-        </section>
       </section>
 
       <section class="history-section" id="historyTab">
         <div class="section-head">
           <h3>История</h3>
-          <button class="btn-text" id="btnClearHistory">Очистить</button>
         </div>
         <div class="history-list" id="historyList">
           <p class="history-empty">Транзакций пока нет</p>
+        </div>
+      </section>
+
+      <section class="profile-section" id="profileTab">
+        <div class="profile-card">
+          <div class="profile-card__avatar">
+            <span data-icon="user" data-icon-size="xl"></span>
+          </div>
+          <h2 class="profile-card__name">@MALVINALOR</h2>
+          <p class="profile-card__phone">+7 930 381-11-11</p>
+        </div>
+        <div class="profile-details">
+          <div class="profile-row">
+            <span data-icon="user" data-icon-size="sm"></span>
+            <div>
+              <span class="profile-row__label">Имя пользователя</span>
+              <span class="profile-row__value">@MALVINALOR</span>
+            </div>
+          </div>
+          <div class="profile-row">
+            <span data-icon="phone" data-icon-size="sm"></span>
+            <div>
+              <span class="profile-row__label">Телефон</span>
+              <span class="profile-row__value">+79303811111</span>
+            </div>
+          </div>
+          <div class="profile-row">
+            <span data-icon="wallet" data-icon-size="sm"></span>
+            <div>
+              <span class="profile-row__label">Кошелёк</span>
+              <span class="profile-row__value" id="profileAddress">UQ...</span>
+            </div>
+          </div>
         </div>
       </section>
     </main>
@@ -158,9 +154,9 @@
         <span data-icon="clock-3" data-icon-size="nav"></span>
         <span>История</span>
       </button>
-      <button class="nav-item" data-tab="browser">
-        <span data-icon="globe" data-icon-size="nav"></span>
-        <span>Браузер</span>
+      <button class="nav-item" data-tab="profile">
+        <span data-icon="user" data-icon-size="nav"></span>
+        <span>Профиль</span>
       </button>
       <button class="nav-item" data-tab="settings">
         <span data-icon="settings" data-icon-size="nav"></span>

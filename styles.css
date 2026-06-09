@@ -66,6 +66,7 @@ body {
 .icon--md { width: 20px; height: 20px; }
 .icon--lg { width: 24px; height: 24px; }
 .icon--nav { width: 22px; height: 22px; }
+.icon--xl { width: 40px; height: 40px; }
 
 /* Header */
 .header {
@@ -334,7 +335,29 @@ body {
   color: var(--text-muted);
 }
 
-/* Staking card */
+/* Staking */
+.staking-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.staking-modal .staking-card__top {
+  margin-bottom: 8px;
+}
+
+.staking-modal .staking-card__desc {
+  margin-bottom: 14px;
+}
+
+.staking-modal .staking-card__grid {
+  margin-bottom: 14px;
+}
+
+.staking-modal .staking-payout {
+  margin-bottom: 14px;
+}
+
 .staking-card {
   background: var(--bg-card);
   border: 1px solid var(--border-light);
@@ -464,9 +487,78 @@ body {
   display: none;
 }
 
-.history-section.active {
+.history-section.active,
+.profile-section.active {
   display: block;
   padding-top: 8px;
+}
+
+.profile-section {
+  display: none;
+}
+
+.profile-card {
+  text-align: center;
+  padding: 32px 16px 24px;
+}
+
+.profile-card__avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--ton-dim);
+  color: var(--ton);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.profile-card__name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.profile-card__phone {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+
+.profile-details {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.profile-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.profile-row:last-child {
+  border-bottom: none;
+}
+
+.profile-row .icon {
+  color: var(--text-muted);
+}
+
+.profile-row__label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.profile-row__value {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
 
 .history-list {
